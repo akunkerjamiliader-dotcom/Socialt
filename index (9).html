@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What Seocia</title>
+<meta name="claude:search" content="What Seocia adalah aplikasi media sosial mirip Facebook. Kamu bisa menulis kiriman, mengunggah foto dan video, mengganti foto profil dan sampul, membuka halaman profil, mengelola teman, berkirim pesan, melihat notifikasi dan cerita. Video yang diunggah pemilik halaman bisa ditonton semua orang yang membuka tautan. Mendukung mode terang dan gelap. Contoh lain: klon Facebook, jejaring sosial, timeline.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Layout: header lengket dengan menu utama (di bawah layar pada ponsel); beranda tiga kolom, halaman lain satu kolom lebar */
+:root{
+  --bg:#edf2f1; --surface:#ffffff; --surface-2:#f2f6f5; --fg:#14201f; --muted:#5a6a68;
+  --line:#dbe3e1; --accent:#0d7c6f; --accent-ink:#ffffff; --accent-soft:#d8efeb; --heart:#d6336c; --good:#2f9e5b; --danger:#b42318;
+  --font-display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1413; --surface:#162120; --surface-2:#1d2b29; --fg:#e7f1ef; --muted:#92a7a3;
+    --line:#26363a; --accent:#3fc3b0; --accent-ink:#06201c; --accent-soft:#1b3834; --heart:#ff6b9a; --good:#5bd28b; --danger:#ff8a80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1413; --surface:#162120; --surface-2:#1d2b29; --fg:#e7f1ef; --muted:#92a7a3;
+  --line:#26363a; --accent:#3fc3b0; --accent-ink:#06201c; --accent-soft:#1b3834; --heart:#ff6b9a; --good:#5bd28b; --danger:#ff8a80; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{display:block}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{font:800 24px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent);display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-size:17px}
+.search{flex:1;max-width:300px;position:relative;min-width:0}
+.search input{width:100%;height:38px;border:1px solid transparent;border-radius:19px;background:var(--surface-2);padding:0 14px 0 38px;min-width:0}
+.search input:focus{border-color:var(--accent);outline:none}
+.search svg{position:absolute;left:12px;top:10px;width:18px;height:18px;color:var(--muted)}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.icon-btn:hover{background:var(--accent-soft)}
+.icon-btn svg{width:20px;height:20px}
+.nav{display:flex;align-items:stretch;gap:2px;margin:0 auto}
+.nav a{position:relative;display:grid;place-items:center;width:58px;height:56px;color:var(--muted);border-bottom:3px solid transparent;text-decoration:none}
+.nav a:hover{background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.nav svg{width:24px;height:24px}
+.nav .av{width:26px;height:26px;font-size:10px}
+.badge{position:absolute;top:6px;right:8px;min-width:18px;height:18px;border-radius:9px;background:var(--heart);color:#fff;font:700 11px/18px var(--font-body);text-align:center;padding:0 5px}
+@media (max-width:759px){
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);margin:0;
+    padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .nav a{flex:1;width:auto;height:54px;border-bottom:0;border-top:3px solid transparent}
+  .nav a[aria-current="page"]{border-top-color:var(--accent)}
+  .bar .search{max-width:none}
+  .page{padding-bottom:84px !important}
+  .bar{justify-content:space-between}
+}
+@media (max-width:440px){.logo span{display:none}}
+
+/* page layout */
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1240px;margin:0 auto;padding-block:16px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+aside{display:none;position:sticky;top:calc(72px + env(safe-area-inset-top,0px));align-self:start;min-width:0}
+@media (min-width:760px){.page[data-view="home"]{grid-template-columns:230px minmax(0,1fr)}.page[data-view="home"] .left{display:block}}
+@media (min-width:1060px){.page[data-view="home"]{grid-template-columns:250px minmax(0,1fr) 270px}.page[data-view="home"] .right{display:block}}
+main{min-width:0;display:flex;flex-direction:column;gap:16px;width:100%;margin:0 auto;max-width:860px}
+.page[data-view="home"] main{max-width:640px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.pad{padding:14px}
+.feed{display:flex;flex-direction:column;gap:16px}
+h1{font:800 22px/1.2 var(--font-display);margin:0;letter-spacing:-.01em}
+h2.side-title{font:600 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 4px}
+.name{font-weight:600;text-decoration:none}
+.name:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+
+/* avatars */
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--font-display);color:#fff;flex:none;user-select:none;object-fit:cover}
+.av.sm{width:32px;height:32px;font-size:12px}
+.av.lg{width:56px;height:56px;font-size:20px}
+.avw{position:relative;display:block;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--surface);flex:none;display:block}
+.avw .dot{position:absolute;right:-1px;bottom:-1px}
+.dot.off{background:var(--line)}
+
+/* sidebars */
+.me-card{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:6px;text-decoration:none;border-radius:10px}
+.me-card:hover{background:var(--surface)}
+.me-card b{display:block;font-weight:600}
+.me-card span{color:var(--muted);font-size:12px}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu button{display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:500}
+.menu button:hover{background:var(--surface)}
+.menu button[aria-pressed="true"]{background:var(--surface);color:var(--accent);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
+.menu svg{width:20px;height:20px;flex:none}
+.contact{display:flex;align-items:center;gap:10px;padding:6px 4px;text-decoration:none;border-radius:8px}
+.contact:hover{background:var(--surface)}
+.contact .dot{margin-left:auto}
+.mini{display:flex;gap:10px;padding:6px 4px;margin-bottom:6px}
+.mini .mi{min-width:0}
+.mb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+aside .none{padding:4px;color:var(--muted);font-size:13px}
+
+/* buttons */
+.btn{border:0;border-radius:9px;padding:8px 14px;font-weight:600;background:var(--surface-2);display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--accent-soft)}
+.btn svg{width:18px;height:18px}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn.solid:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}
+.ask{color:var(--muted);font-size:13px}
+
+/* stories */
+.stories{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;min-width:0}
+.story{flex:none;width:104px;height:164px;border-radius:14px;border:0;position:relative;overflow:hidden;color:#fff;text-align:left;scroll-snap-align:start;padding:0;background-size:cover;background-position:center}
+.story .av{position:absolute;left:8px;top:8px;border:3px solid var(--accent);width:36px;height:36px;font-size:13px}
+.story.seen .av{border-color:rgba(255,255,255,.55)}
+.story span{position:absolute;left:8px;right:8px;bottom:8px;font-weight:600;font-size:13px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.story.add{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.story.add .plus{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;line-height:1}
+.story.add span{text-align:center;text-shadow:none}
+
+/* composer */
+.composer{padding:14px}
+.composer .row{display:flex;gap:10px}
+.composer textarea{flex:1;min-width:0;resize:none;border:0;border-radius:20px;background:var(--surface-2);padding:10px 14px;min-height:44px;max-height:200px}
+.composer textarea:focus{outline:2px solid var(--accent)}
+.composer.drag{outline:2px dashed var(--accent)}
+.atts{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}
+.att{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.att img{width:100%;height:100%;object-fit:cover;display:block}
+.att button{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;line-height:1}
+.tools{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.tools .btn svg{color:var(--good)}
+.tools .solid{margin-left:auto}
+.count{font-size:12px;color:var(--muted)}
+.hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.hitrow{display:flex;flex-wrap:wrap;gap:8px}
+.hit{display:flex;align-items:center;gap:8px;text-decoration:none;padding:4px 10px 4px 4px;border-radius:20px;background:var(--surface-2)}
+
+/* posts */
+.post{padding-top:14px;overflow:hidden}
+.post .head{display:flex;gap:10px;padding:0 14px;align-items:center}
+.post .head time{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.post .head .more{margin-left:auto}
+.post .body{padding:10px 14px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.g{display:grid;gap:2px;margin-top:10px}
+.g1{grid-template-columns:1fr}
+.g2{grid-template-columns:1fr 1fr}
+.g3,.g4{grid-template-columns:1fr 1fr}
+.g3 .gi:first-child{grid-column:1/-1}
+.gi{position:relative;border:0;padding:0;background:var(--surface-2);overflow:hidden;display:block;min-width:0}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.g1 .gi{max-height:520px}
+.g2 .gi,.g4 .gi,.g3 .gi:not(:first-child){aspect-ratio:1}
+.g3 .gi:first-child{aspect-ratio:16/9}
+.gi .more{position:absolute;inset:0;background:rgba(0,0,0,.55);color:#fff;font:700 28px var(--font-display);display:grid;place-items:center}
+.stats{display:flex;gap:14px;padding:10px 14px;color:var(--muted);font-size:13px}
+.stats .l{display:flex;align-items:center;gap:6px}
+.stats .l i{width:18px;height:18px;border-radius:50%;background:var(--heart);display:grid;place-items:center;color:#fff}
+.stats .l svg{width:11px;height:11px}
+.stats .r{margin-left:auto}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 8px;padding:4px 0;border-top:1px solid var(--line)}
+.actions button{border:0;background:none;border-radius:8px;padding:8px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.actions button:hover{background:var(--surface-2)}
+.actions button.on{color:var(--heart)}
+.actions svg{width:19px;height:19px;flex:none}
+.comments{padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.comment{display:flex;gap:8px;align-items:flex-start}
+.bubble{background:var(--surface-2);border-radius:16px;padding:7px 12px;min-width:0;overflow-wrap:anywhere}
+.bubble .name{display:block;font-size:13px;line-height:1.3}
+.cform{display:flex;gap:8px}
+.cform input{flex:1;min-width:0;height:36px;border:0;border-radius:18px;background:var(--surface-2);padding:0 14px}
+.cform input:focus{outline:2px solid var(--accent)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font:700 18px var(--font-display);margin-bottom:4px}
+.empty a{color:var(--accent);font-weight:600}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:0}
+
+/* profile */
+.cover{height:clamp(140px,28vw,250px);background-size:cover;background-position:center;border-radius:14px 14px 0 0;position:relative}
+.cover .btn{position:absolute;right:12px;bottom:12px}
+.profile{overflow:hidden}
+.phead{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding:0 16px 14px;margin-top:-52px;position:relative}
+.pav{position:relative;flex:none}
+.pav .av{width:112px;height:112px;font-size:40px;border:4px solid var(--surface)}
+.pav .icon-btn{position:absolute;right:0;bottom:4px;border:2px solid var(--surface)}
+.pinfo{flex:1;min-width:200px}
+.pinfo p{margin:2px 0 0;color:var(--muted)}
+.pact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.subtabs{display:flex;gap:2px;border-top:1px solid var(--line);padding:0 8px;overflow-x:auto}
+.subtabs button{border:0;background:none;padding:12px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.subtabs button:hover{background:var(--surface-2)}
+.subtabs button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.rows div{display:flex;gap:12px;flex-wrap:wrap}
+.rows dt{width:120px;color:var(--muted)}
+.rows dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+dl.rows{margin:0}
+.aform{display:flex;flex-direction:column;gap:6px}
+.aform label{font-weight:600;font-size:13px;margin-top:6px}
+.aform input,.aform textarea{border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:9px 12px;width:100%;min-width:0}
+.aform input:focus,.aform textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.row-end{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{font:700 18px var(--font-display);margin:0}
+.sec-h .btn{margin-left:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;text-align:center;min-width:0}
+.pcard:hover{background:var(--surface-2)}
+.pcard span{color:var(--muted);font-size:12px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.photos button{border:0;padding:0;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* friends + notifications */
+.page-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.page-h .btn{margin-left:auto}
+.ftabs{display:flex;gap:8px;flex-wrap:wrap}
+.ftabs button{border:0;border-radius:18px;padding:7px 14px;font-weight:600;background:var(--surface);border:1px solid var(--line)}
+.ftabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.prow{display:flex;gap:12px;align-items:center;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .info{flex:1;min-width:160px}
+.prow .info small{display:block;color:var(--muted)}
+.prow .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nt{display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--line)}
+.nt:last-child{border-bottom:0}
+.nt:hover{background:var(--surface-2)}
+.nt.unread{background:var(--accent-soft)}
+.nt .ntx{flex:1;min-width:0}
+.nt small{display:block;color:var(--muted)}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+
+/* chat */
+.chat{display:grid;grid-template-columns:300px minmax(0,1fr);height:min(660px,calc(100dvh - 150px));min-height:420px;overflow:hidden}
+.chat .list{border-right:1px solid var(--line);overflow-y:auto;min-width:0}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 12px;text-decoration:none;border-bottom:1px solid var(--line)}
+.ci:hover{background:var(--surface-2)}
+.ci.on{background:var(--accent-soft)}
+.ci .ct{flex:1;min-width:0}
+.ci b{display:block;font-weight:600}
+.ci small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub{min-width:20px;height:20px;border-radius:10px;background:var(--heart);color:#fff;font:700 11px/20px var(--font-body);text-align:center;padding:0 6px}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane .ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pane .ph small{display:block;color:var(--muted);line-height:1.2}
+.pane .back{display:none}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.m{max-width:78%;padding:8px 12px;border-radius:16px;background:var(--surface-2);overflow-wrap:anywhere;align-self:flex-start}
+.m.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.mform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.mform input{flex:1;min-width:0;height:40px;border:0;border-radius:20px;background:var(--surface-2);padding:0 16px}
+.mform input:focus{outline:2px solid var(--accent)}
+.mform .icon-btn{background:var(--accent);color:var(--accent-ink)}
+.pane .empty{margin:auto}
+@media (max-width:759px){
+  .chat{grid-template-columns:minmax(0,1fr)}
+  .chat[data-open="none"] .pane{display:none}
+  .chat:not([data-open="none"]) .list{display:none}
+  .pane .back{display:grid}
+}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ov>img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.ov-x,.ov-n{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center}
+.ov-x{right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px))}
+.ov-n.p{left:max(10px,env(safe-area-inset-left,0px))}
+.ov-n.n{right:max(10px,env(safe-area-inset-right,0px))}
+.ov-n svg{width:22px;height:22px}
+.ov-c{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;font-size:13px}
+.sv{width:min(380px,100%);height:min(640px,100%);border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;padding:18px;background-size:cover;background-position:center}
+.svh{display:flex;align-items:center;gap:10px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.sv p{margin:0;font:700 24px/1.25 var(--font-display);text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:60;font-weight:500;max-width:calc(100% - 32px);text-align:center}
+@media (min-width:760px){.toast{bottom:24px}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* video */
+.vnote{color:var(--muted)}
+.vcard{padding-bottom:12px}
+.vcard .vt{padding:10px 14px 0;font:700 17px/1.3 var(--font-display);overflow-wrap:anywhere}
+.vcard .vc{padding:4px 14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.vcard video{display:block;width:100%;max-height:70vh;background:#000;margin-top:10px}
+.vcard .vm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px 0;color:var(--muted);font-size:12px}
+.vcard .vm .acts{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.aform input[type=file]{padding:8px}
+.aform .hint{margin:4px 0 0;min-height:1.4em}
+
+/* centang biru + ganti nama */
+.vb{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.18em;margin-left:.25em;flex:none}
+h1 .vb{width:.8em;height:.8em;vertical-align:-.06em}
+.namebtn{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;display:inline-flex;align-items:center;gap:6px;border-radius:8px}
+.namebtn .pen{display:inline-grid;opacity:.55;margin-left:4px}
+.namebtn:hover .pen{opacity:1}
+.namebtn .pen svg{width:18px;height:18px}
+.rn p{margin:6px 0 0;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script id="shared-data" type="application/json">{"videos":[]}</script>
+<script>
+(function(){
+"use strict";
+const SHELL=`<header>
+  <div class="bar">
+    <a class="logo" href="#beranda" aria-label="What Seocia, ke beranda"><i>w</i><span>what seocia</span></a>
+    <label class="search"><span class="sr">Cari kiriman atau orang</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari di What Seocia" autocomplete="off">
+    </label>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#beranda" data-nav="home" aria-label="Beranda" title="Beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+      <a href="#video" data-nav="video" aria-label="Video" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></a>
+      <a href="#teman" data-nav="friends" aria-label="Teman" title="Teman"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6 7-6s7 2.4 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.3.7 4 2.5 4 5.5"/></svg><span class="badge" id="b-fr" hidden></span></a>
+      <a href="#pesan" data-nav="chat" aria-label="Pesan" title="Pesan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span class="badge" id="b-chat" hidden></span></a>
+      <a href="#notifikasi" data-nav="notifs" aria-label="Notifikasi" title="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="b-nt" hidden></span></a>
+      <a href="#profil" data-nav="me" aria-label="Profilku" title="Profilku"><span id="navAv"></span></a>
+    </nav>
+    <button class="icon-btn" data-act="theme" aria-label="Ganti tema terang atau gelap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="page" id="page" data-view="home">
+  <aside class="left" id="left"></aside>
+  <main id="view"></main>
+  <aside class="right" id="right"></aside>
+</div>
+
+<div class="ov" id="ov" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fAttach" accept="image/jpeg,image/png,image/webp" multiple class="sr" tabindex="-1">
+<input type="file" id="fAlbum" accept="image/jpeg,image/png,image/webp" multiple class="sr" tabindex="-1">
+<input type="file" id="fAvatar" accept="image/jpeg,image/png,image/webp" class="sr" tabindex="-1">
+<input type="file" id="fCover" accept="image/jpeg,image/png,image/webp" class="sr" tabindex="-1">
+<input type="file" id="fStory" accept="image/jpeg,image/png,image/webp" class="sr" tabindex="-1">
+
+`;
+document.getElementById("root").innerHTML=SHELL;
+const RESET=":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
+const PAGE_HEAD="<title>What Seocia</title>\n<meta name=\"claude:search\" content=\"What Seocia adalah aplikasi media sosial mirip Facebook. Kamu bisa menulis kiriman, mengunggah foto dan video, mengganti foto profil dan sampul, membuka halaman profil, mengelola teman, berkirim pesan, melihat notifikasi dan cerita. Video yang diunggah pemilik halaman bisa ditonton semua orang yang membuka tautan. Mendukung mode terang dan gelap. Contoh lain: klon Facebook, jejaring sosial, timeline.\">\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap\">\n<link rel=\"stylesheet\" href=\"app.css\">\n";
+let SHARED={videos:[]};
+try{const e=document.getElementById("shared-data");if(e)SHARED=JSON.parse(e.textContent)||SHARED}catch(err){}
+if(!Array.isArray(SHARED.videos))SHARED.videos=[];
+/* Halaman menerbitkan dirinya sendiri: dokumen dibangun ulang dari data bersama (daftar video). */
+function buildDoc(shared){
+  const data=JSON.stringify(shared).replace(/</g,"\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>\n'+PAGE_HEAD+'<div id="root"></div>\n<script id="shared-data" type="application/json">'+data+'<\/script>\n<script src="app.js"><\/script>\n</body></html>';
+}
+const cap={artifact:null,assets:null};
+const canUp=()=>!!(cap.assets&&cap.artifact);
+const VERIFY_MIN=2000000,NAME_LOCK=30*24*3600e3;
+const KEY="atintik-v2",OLD="temanku-v1",HOUR=3600e3;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const COLORS=["#0d7c6f","#c2410c","#7c3aed","#b45309","#0369a1","#be185d","#4d7c0f"];
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const heart=f=>`<svg viewBox="0 0 24 24" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`;
+const IC={
+  home:ic('<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+  user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
+  photo:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+  trash:ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  share:ic('<path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/>'),
+  chat:ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>'),
+  camera:ic('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+  back:ic('<path d="m15 18-6-6 6-6"/>'),
+  next:ic('<path d="m9 18 6-6-6-6"/>'),
+  send:ic('<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'),
+  video:ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>'),
+  pencil:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>')
+};
+
+const state={me:null,people:[],posts:[],notifs:[],chats:{},seen:{},route:null,
+  filter:"all",query:"",draft:"",att:[],ptab:"posts",nextTab:null,ftab:"all",edit:false,confirm:null,lb:null,vid:{open:false,busy:false,confirm:null},isOwner:false,rename:{open:false,confirm:false,val:"",err:""}};
+
+const STORY={
+  rina:{t:"Sarapan bubur ayam dulu.",bg:"linear-gradient(160deg,#0f766e,#134e4a)"},
+  bagas:{t:"Cahaya pagi di Merapi.",bg:"linear-gradient(160deg,#c2410c,#7c2d12)"},
+  siti:{t:"Hari pertama masuk sekolah lagi.",bg:"linear-gradient(160deg,#6d28d9,#312e81)"},
+  dimas:{t:"Server aman, kopi masih panas.",bg:"linear-gradient(160deg,#0369a1,#0c4a6e)"},
+  putri:{t:"Lagi uji resep baru.",bg:"linear-gradient(160deg,#be185d,#831843)"}
+};
+const REPLIES=["Siap, nanti kukabari lagi ya.","Haha, setuju banget.","Oke! Jam berapa enaknya?","Wah, kabar bagus nih.","Boleh, kirim fotonya dong.","Sebentar ya, aku lagi di jalan."];
+const REMARKS=["Keren!","Mantap, lanjut terus.","Setuju banget.","Wah, seru nih.","Semangat ya!"];
+
+/* ---------- data ---------- */
+function scene(top,bot,hill){
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="800" height="520" fill="url(#g)"/><circle cx="560" cy="290" r="62" fill="#fff4cc" opacity=".9"/><path d="M0 420 L160 270 L270 360 L430 210 L620 400 L720 330 L800 400 V520 H0Z" fill="${hill}"/><path d="M0 470 Q200 410 400 460 T800 440 V520 H0Z" fill="#0b2b27"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+}
+function seedPeople(){
+  const d=(id,name,c,st,on,city,work,school,bio)=>({id,name,c,st,on,city,work,school,bio,avatar:null,cover:null,unread:0});
+  return [
+    d("rina","Rina Wulandari",COLORS[1],"friend",true,"Bandung","Desainer grafis","ITB","Kopi, kucing, dan jalan pagi."),
+    d("bagas","Bagas Pratama",COLORS[2],"friend",true,"Yogyakarta","Fotografer lepas","UGM","Mengejar cahaya pagi."),
+    d("siti","Siti Aminah",COLORS[5],"friend",false,"Surabaya","Guru SD","Unesa","Mengajar membaca, belajar sabar."),
+    d("dimas","Dimas Hartono",COLORS[4],"friend",true,"Jakarta","Insinyur jaringan","Universitas Indonesia","Kabel rapi, hidup tenang."),
+    d("putri","Putri Lestari",COLORS[3],"friend",true,"Medan","Juru masak rumahan","USU","Resep nenek, dapur sendiri."),
+    d("agus","Agus Salim",COLORS[6],"friend",false,"Semarang","Pemilik bengkel","SMK 2 Semarang","Motor tua, hati muda."),
+    d("nadia","Nadia Safitri",COLORS[1],"request",true,"Malang","Mahasiswa","Universitas Brawijaya","Sedang menulis skripsi."),
+    d("fajar","Fajar Nugroho",COLORS[5],"request",false,"Makassar","Pelaut","Politeknik Pelayaran","Berlayar antar pulau."),
+    d("laras","Laras Ayu",COLORS[2],"suggest",true,"Denpasar","Penari","ISI Denpasar","Menari setiap sore."),
+    d("yoga","Yoga Pranata",COLORS[4],"suggest",false,"Palembang","Pengembang aplikasi","Universitas Sriwijaya","Kode dan pempek."),
+    d("mega","Mega Anggraini",COLORS[3],"suggest",true,"Pontianak","Apoteker","Untan","Selalu cek tanggal kedaluwarsa."),
+    d("hendra","Hendra Wijaya",COLORS[6],"suggest",false,"Balikpapan","Teknisi lapangan","Politeknik Negeri Balikpapan","Kerja di lapangan, pulang ke rumah.")
+  ];
+}
+function seedMe(){return {id:"me",name:"Kamu",c:COLORS[0],bio:"Baru bergabung di What Seocia.",city:"",work:"",school:"",avatar:null,cover:null,story:null,joined:Date.now()}}
+function migrate(){
+  try{
+    const o=JSON.parse(localStorage.getItem(OLD)||"null");if(!o||!o.posts)return [];
+    const by={};state.people.forEach(p=>by[p.name]=p.id);
+    return o.posts.filter(p=>p.author==="Kamu").map(p=>({id:p.id,author:"me",text:p.text||"",imgs:p.img?[p.img]:[],t:p.t,likes:p.likes||0,liked:!!p.liked,
+      comments:(p.comments||[]).map(c=>({a:c.a==="Kamu"?"me":(by[c.a]||"me"),x:c.x,t:c.t||Date.now()}))}));
+  }catch(e){return []}
+}
+function seedPosts(mig){
+  const n=Date.now(),mk=(author,text,imgs,ago,likes,comments)=>({id:uid(),author,text,imgs,t:n-ago*HOUR,likes,liked:false,comments:comments.map(c=>({a:c[0],x:c[1],t:n-c[2]*HOUR}))});
+  const l=[
+    mk("rina","Pagi di Bandung cerah banget. Ada yang mau sarapan bubur ayam di dekat Dago?",[],.5,12,[["bagas","Aku ikut! Jam 8 ya?",.3],["putri","Tanpa kacang, tolong.",.2]]),
+    mk("dimas","Akhirnya selesai juga migrasi server kantor semalam. Tidur dulu, kopi nanti.",[],5,31,[["agus","Mantap, selamat bro.",4]]),
+    mk("bagas","Lagi coba bikin sketsa lanskap gunung. Menurut kalian cocok jadi poster?",[scene("#f6b26b","#2b6f7a","#164e4a")],9,44,[["rina","Cocok banget, warnanya hangat.",8],["siti","Mau satu untuk kelas!",7]])
+  ];
+  if(!mig.length)l.push(mk("me","Halo semuanya, aku baru bergabung di What Seocia.",[],20,4,[["rina","Selamat datang!",19],["bagas","Halo!",18]]));
+  l.push(mk("putri","Resep sambal matah dari nenek: irisan bawang merah, serai, cabai rawit, daun jeruk, minyak kelapa panas, dan perasan jeruk limau. Cocok untuk ikan bakar.",[],26,58,[]));
+  return l.concat(mig);
+}
+function seedNotifs(welcome){
+  const n=Date.now(),mk=(type,who,text,ago,read,link)=>({id:uid(),type,who,text,t:n-ago*HOUR,read,link});
+  const l=[mk("req","nadia","mengirim permintaan pertemanan",2,false,"teman")];
+  if(welcome){l.push(mk("like","rina","menyukai kiriman kamu",18,false,"beranda"));l.push(mk("comment","bagas","mengomentari kiriman kamu",17,true,"beranda"))}
+  return l;
+}
+function seedChats(){
+  const n=Date.now();
+  const rina=state.people.find(p=>p.id==="rina");rina.unread=1;
+  return {
+    rina:[{f:"them",x:"Besok jadi sarapan bubur?",t:n-1*HOUR}],
+    bagas:[{f:"me",x:"Fotonya sudah kulihat, bagus!",t:n-6*HOUR},{f:"them",x:"Terima kasih! Nanti kukirim yang versi besar.",t:n-5.5*HOUR}]
+  };
+}
+function load(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(d&&d.me&&d.posts){
+    state.me=d.me;state.people=d.people||seedPeople();state.posts=d.posts;state.notifs=d.notifs||[];state.chats=d.chats||{};state.seen=d.seen||{};ensureFollow();return;
+  }
+  state.people=seedPeople();state.me=seedMe();
+  const mig=migrate();
+  state.posts=seedPosts(mig);state.notifs=seedNotifs(!mig.length);state.chats=seedChats();state.seen={};ensureFollow();
+  save();
+}
+let warned=false;
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify({me:state.me,people:state.people,posts:state.posts,notifs:state.notifs,chats:state.chats,seen:state.seen}));
+    warned=false;return true;
+  }catch(e){
+    if(!warned){warned=true;toast("Penyimpanan peramban penuh. Foto terbaru mungkin hilang saat halaman dimuat ulang.")}
+    return false;
+  }
+}
+
+/* ---------- helpers ---------- */
+const P=id=>id==="me"?state.me:(state.people.find(p=>p.id===id)||{id,name:"Pengguna",c:COLORS[3],avatar:null});
+const initials=n=>n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const link=id=>id==="me"?"#profil":"#u-"+id;
+const avatar=(id,cls="")=>{const p=P(id);return p.avatar?`<img class="av ${cls}" src="${p.avatar}" alt="">`:`<div class="av ${cls}" style="background:${p.c}">${esc(initials(p.name))}</div>`};
+function ago(t){
+  const s=Math.max(0,(Date.now()-t)/1000);
+  if(s<60)return "Baru saja";if(s<3600)return Math.floor(s/60)+" menit lalu";
+  if(s<86400)return Math.floor(s/3600)+" jam lalu";if(s<604800)return Math.floor(s/86400)+" hari lalu";
+  return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200)}
+const albumImgs=id=>state.posts.filter(p=>p.author===id).sort((a,b)=>b.t-a.t).flatMap(p=>p.imgs);
+const friends=()=>state.people.filter(p=>p.st==="friend");
+
+function readImg(file,o){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();r.onerror=rej;
+    r.onload=()=>{
+      const im=new Image();im.onerror=rej;
+      im.onload=()=>{
+        const c=document.createElement("canvas"),x=c.getContext("2d");
+        if(o.w){
+          c.width=o.w;c.height=o.h;x.fillStyle="#fff";x.fillRect(0,0,o.w,o.h);
+          const s=Math.max(o.w/im.width,o.h/im.height),dw=im.width*s,dh=im.height*s;
+          x.drawImage(im,(o.w-dw)/2,(o.h-dh)/2,dw,dh);
+        }else{
+          const s=Math.min(1,o.max/Math.max(im.width,im.height));
+          c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+          x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+        }
+        res(c.toDataURL("image/jpeg",o.q||.8));
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ---------- posts ---------- */
+function gridHtml(p){
+  const n=p.imgs.length;if(!n)return "";
+  const who=esc(P(p.author).name);
+  return `<div class="g g${Math.min(n,4)}">`+p.imgs.slice(0,4).map((s,i)=>
+    `<button class="gi" data-act="img" data-pid="${p.id}" data-i="${i}" aria-label="Buka foto ${i+1}"><img src="${s}" alt="Foto ${i+1} dari ${who}">${i===3&&n>4?`<span class="more">+${n-4}</span>`:""}</button>`).join("")+`</div>`;
+}
+function postHtml(p){
+  const total=p.likes+(p.liked?1:0);
+  const del=p.author==="me"?`<button class="icon-btn more" data-act="del" aria-label="Hapus kiriman" title="Hapus kiriman">${IC.trash}</button>`:"";
+  const cm=p.comments.map(c=>`<div class="comment">${avatar(c.a,"sm")}<div class="bubble"><a class="name" href="${link(c.a)}">${esc(P(c.a).name)}${vb(c.a)}</a>${esc(c.x)}</div></div>`).join("");
+  return `<article class="card post" data-id="${p.id}">
+    <div class="head">${avatar(p.author)}<div><a class="name" href="${link(p.author)}">${esc(P(p.author).name)}${vb(p.author)}</a><time data-t="${p.t}">${ago(p.t)}</time></div>${del}</div>
+    ${p.text?`<div class="body">${esc(p.text)}</div>`:""}
+    ${gridHtml(p)}
+    <div class="stats"><span class="l">${total?`<i>${heart(true)}</i>${total} suka`:"Belum ada yang suka"}</span><span class="r">${p.comments.length} komentar</span></div>
+    <div class="actions">
+      <button data-act="like" class="${p.liked?"on":""}" aria-pressed="${p.liked}">${heart(p.liked)}Suka</button>
+      <button data-act="focus">${IC.chat}Komentar</button>
+      <button data-act="share">${IC.share}Bagikan</button>
+    </div>
+    <div class="comments">${cm}<form class="cform" data-form="comment"><label class="sr" for="c-${p.id}">Tulis komentar</label><input id="c-${p.id}" maxlength="300" placeholder="Tulis komentar..." autocomplete="off"><button class="btn" type="submit">Kirim</button></form></div>
+  </article>`;
+}
+function feedList(){
+  const r=state.route;let l=state.posts.slice();
+  if(r.v==="profile")l=l.filter(p=>p.author===r.id);
+  else{
+    if(state.filter==="mine")l=l.filter(p=>p.author==="me");
+    if(state.filter==="liked")l=l.filter(p=>p.liked);
+    const q=state.query.trim().toLowerCase();
+    if(q)l=l.filter(p=>(p.text+" "+P(p.author).name).toLowerCase().includes(q));
+  }
+  return l.sort((a,b)=>b.t-a.t);
+}
+function renderPosts(){
+  const el=$("feed");if(!el)return;
+  const l=feedList(),r=state.route;
+  if(!l.length){
+    let b="Belum ada kiriman",m="Tulis sesuatu di kotak atas.";
+    if(r.v==="profile"){m=r.id==="me"?'Kamu belum menulis kiriman. <a href="#beranda">Tulis kiriman pertamamu</a>.':esc(P(r.id).name)+" belum menulis kiriman."}
+    else if(state.query)m="Tidak ada kiriman yang cocok dengan pencarianmu.";
+    else if(state.filter==="mine")m="Kamu belum menulis kiriman. Mulai dari kotak di atas.";
+    else if(state.filter==="liked")m="Tekan Suka pada kiriman yang kamu sukai, nanti muncul di sini.";
+    el.innerHTML=`<div class="card empty"><b>${b}</b>${m}</div>`;return;
+  }
+  const a=document.activeElement,keep=a&&a.id&&a.id.indexOf("c-")===0?a.id:null,val=keep?a.value:"";
+  el.innerHTML=l.map(postHtml).join("");
+  if(keep){const x=$(keep);if(x){x.value=val;x.focus()}}
+}
+function renderHits(){
+  const el=$("hits");if(!el)return;
+  const q=state.query.trim().toLowerCase();
+  const m=q?state.people.filter(p=>p.name.toLowerCase().includes(q)):[];
+  el.innerHTML=m.length?`<div class="card pad"><h2 class="side-title">Orang</h2><div class="hitrow">${m.slice(0,6).map(p=>`<a class="hit" href="${link(p.id)}">${avatar(p.id,"sm")}<span>${esc(p.name)}${vb(p.id)}</span></a>`).join("")}</div></div>`:"";
+}
+
+/* ---------- views ---------- */
+function storiesHtml(){
+  let h=`<button class="story add" data-act="pick" data-t="fStory"><div class="plus">+</div><span>Buat cerita</span></button>`;
+  if(state.me.story)h+=`<button class="story" data-act="mystory" style="background-image:url('${state.me.story}')">${avatar("me")}<span>Ceritamu</span></button>`;
+  friends().filter(p=>STORY[p.id]).slice(0,5).forEach(p=>{
+    h+=`<button class="story${state.seen[p.id]?" seen":""}" data-act="story" data-id="${p.id}" style="background:${STORY[p.id].bg}">${avatar(p.id)}<span>${esc(p.name.split(" ")[0])}</span></button>`;
+  });
+  return h;
+}
+function homeView(){
+  return `<div class="stories" id="stories" aria-label="Cerita">${storiesHtml()}</div>
+  <section class="card composer" id="composer" aria-label="Buat kiriman">
+    <div class="row">${avatar("me")}<textarea id="text" rows="1" maxlength="1000" placeholder="Apa yang sedang kamu pikirkan?">${esc(state.draft)}</textarea></div>
+    <div class="atts" id="atts" hidden></div>
+    <div class="tools">
+      <button class="btn" data-act="pick" data-t="fAttach" type="button">${IC.photo}Foto</button>
+      <button class="btn" data-act="vidgo" type="button">${IC.video}Video</button>
+      <span class="count" id="count"></span>
+      <button class="btn solid" data-act="send" id="post" disabled>Kirim</button>
+    </div>
+    <p class="hint">Pilih sampai 6 foto, atau tarik dan lepas foto ke kotak ini. Video diunggah lewat tombol Video.</p>
+  </section>
+  <div id="hits"></div>
+  <div id="feed" class="feed"></div>
+  <p class="note">Kiriman, foto, dan pesan tersimpan di peramban ini saja. Nama teman dan balasan otomatis hanyalah contoh.</p>`;
+}
+function leftHtml(){
+  const f=state.filter,it=(v,l,i)=>`<button data-act="filter" data-v="${v}" aria-pressed="${f===v}">${i}${l}</button>`;
+  return `<a class="me-card" href="#profil">${avatar("me")}<div><b>${esc(state.me.name)}${vb("me")}</b><span>Lihat profilmu</span></div></a>
+  <nav class="menu" aria-label="Filter beranda">${it("all","Beranda",IC.home)}${it("mine","Kiriman saya",IC.user)}${it("liked","Yang kusukai",heart(false))}<button data-act="myphotos">${IC.photo}Foto saya</button></nav>`;
+}
+function rightHtml(){
+  const reqs=state.people.filter(p=>p.st==="request"),fr=friends();let h="";
+  if(reqs.length)h+=`<h2 class="side-title">Permintaan pertemanan</h2>`+reqs.slice(0,2).map(p=>`<div class="mini">${avatar(p.id,"sm")}<div class="mi"><a class="name" href="${link(p.id)}">${esc(p.name)}</a><div class="mb"><button class="btn solid sm" data-act="faccept" data-id="${p.id}">Konfirmasi</button><button class="btn sm" data-act="fdecline" data-id="${p.id}">Hapus</button></div></div></div>`).join("")+`<div style="height:12px"></div>`;
+  h+=`<h2 class="side-title">Kontak</h2>`;
+  h+=fr.length?fr.map(p=>`<a class="contact" href="#pesan-${p.id}"><span class="avw">${avatar(p.id,"sm")}</span><span>${esc(p.name)}</span><i class="dot${p.on?"":" off"}" title="${p.on?"Online":"Offline"}"></i></a>`).join(""):`<div class="none">Belum ada teman. Tambahkan di halaman Teman.</div>`;
+  return h;
+}
+function fActions(p){
+  const id=p.id;if(id==="me")return "";
+  if(p.st==="friend"){
+    if(state.confirm===id)return `<span class="ask">Hapus dari daftar teman?</span><button class="btn danger" data-act="fyes" data-id="${id}">Ya, hapus</button><button class="btn" data-act="fno">Batal</button>`;
+    return `<a class="btn" href="#pesan-${id}">${IC.chat}Pesan</a><button class="btn" data-act="fask" data-id="${id}">Hapus teman</button>`;
+  }
+  if(p.st==="request")return `<button class="btn solid" data-act="faccept" data-id="${id}">Konfirmasi</button><button class="btn" data-act="fdecline" data-id="${id}">Hapus</button>`;
+  if(p.st==="sent")return `<span class="ask">Permintaan terkirim</span><button class="btn" data-act="fcancel" data-id="${id}">Batalkan</button>`;
+  return `<button class="btn solid" data-act="fadd" data-id="${id}">Tambah teman</button>`;
+}
+function profileView(id){
+  const p=P(id),mine=id==="me";
+  const posts=state.posts.filter(x=>x.author===id),photos=albumImgs(id),nf=friends().length;
+  const stats=(mine?nf+" teman · ":"")+posts.length+" kiriman · "+photos.length+" foto · "+fmtN(p.followers||0)+" pengikut";
+  const cov=p.cover?`background-image:url('${p.cover}')`:`background:linear-gradient(135deg,${p.c},#0b2b27)`;
+  if(!mine&&state.ptab==="friends")state.ptab="posts";
+  const tabs=[["posts","Kiriman"],["about","Tentang"]].concat(mine?[["friends","Teman"]]:[]).concat([["photos","Foto"]]);
+  let body="";
+  if(state.ptab==="posts")body=`<div id="feed" class="feed"></div>`;
+  else if(state.ptab==="about"){
+    if(mine&&state.edit)body=`<form class="card pad aform" data-form="profile">
+      <p class="hint">Untuk mengganti nama, ketuk namamu di bagian atas profil.</p>
+      <label for="ef-bio">Bio</label><textarea id="ef-bio" maxlength="160" rows="2">${esc(p.bio)}</textarea>
+      <label for="ef-city">Tinggal di</label><input id="ef-city" maxlength="60" value="${esc(p.city)}">
+      <label for="ef-work">Pekerjaan</label><input id="ef-work" maxlength="60" value="${esc(p.work)}">
+      <label for="ef-school">Sekolah atau kampus</label><input id="ef-school" maxlength="60" value="${esc(p.school)}">
+      <div class="row-end"><button type="button" class="btn" data-act="cancel-edit">Batal</button><button class="btn solid" type="submit">Simpan</button></div></form>`;
+    else{
+      const v=x=>x?esc(x):`<span class="muted">Belum diisi</span>`;
+      body=`<div class="card pad"><div class="sec-h"><h2>Tentang</h2>${mine?`<button class="btn" data-act="edit">Edit profil</button>`:""}</div>
+      <dl class="rows"><div><dt>Bio</dt><dd>${v(p.bio)}</dd></div><div><dt>Tinggal di</dt><dd>${v(p.city)}</dd></div><div><dt>Pekerjaan</dt><dd>${v(p.work)}</dd></div><div><dt>Sekolah</dt><dd>${v(p.school)}</dd></div><div><dt>Pengikut</dt><dd>${fmtN(p.followers||0)}</dd></div><div><dt>Verifikasi</dt><dd>${vText(id)}</dd></div>${mine?`<div><dt>Bergabung</dt><dd>${new Date(p.joined).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</dd></div>`:""}</dl></div>`;
+    }
+  }else if(state.ptab==="friends"){
+    const fr=friends();
+    body=`<div class="card pad"><div class="sec-h"><h2>Teman</h2><a class="btn" href="#teman">Kelola teman</a></div>${fr.length?`<div class="pgrid">${fr.map(f=>`<a class="pcard" href="${link(f.id)}">${avatar(f.id,"lg")}<b>${esc(f.name)}</b><span>${esc(f.city)}</span></a>`).join("")}</div>`:`<div class="empty">Belum ada teman.</div>`}</div>`;
+  }else{
+    body=`<div class="card pad"><div class="sec-h"><h2>Foto</h2>${mine?`<button class="btn solid" data-act="pick" data-t="fAlbum">${IC.photo}Unggah foto</button>`:""}</div>${photos.length?`<div class="photos">${photos.map((s,i)=>`<button data-act="album" data-i="${i}" aria-label="Buka foto ${i+1}"><img src="${s}" alt="Foto ${i+1}" loading="lazy"></button>`).join("")}</div>`:`<div class="empty">${mine?"Belum ada foto. Unggah foto pertamamu.":"Belum ada foto."}</div>`}</div>`;
+  }
+  return `<section class="card profile">
+    <div class="cover" style="${cov}">${mine?`<button class="btn" data-act="pick" data-t="fCover">${IC.camera}Ganti sampul</button>`:""}</div>
+    <div class="phead">
+      <div class="pav">${avatar(id)}${mine?`<button class="icon-btn" data-act="pick" data-t="fAvatar" aria-label="Ganti foto profil">${IC.camera}</button>`:""}</div>
+      <div class="pinfo"><h1>${mine?`<button class="namebtn" data-act="rename" aria-label="Ganti nama">${esc(p.name)}${vb("me")}<span class="pen">${IC.pencil}</span></button>`:`${esc(p.name)}${vb(id)}`}</h1><p>${esc(p.bio||"")}</p><p>${stats}</p></div>
+      <div class="pact">${mine?`<button class="btn" data-act="edit">Edit profil</button>`:followBtn(id)+fActions(p)}</div>
+    </div>
+    <div class="subtabs" role="tablist">${tabs.map(t=>`<button data-act="ptab" data-v="${t[0]}" aria-pressed="${state.ptab===t[0]}">${t[1]}</button>`).join("")}</div>
+  </section>${mine?renamePanel():""}${body}`;
+}
+const mb=n=>(n/1048576).toFixed(n>=10485760?0:1)+" MB";
+function uploadErr(e){
+  const c=e&&e.code;
+  if(c==="too_large")return "File terlalu besar. Batasnya 32 MB.";
+  if(c==="unsupported_type")return "Format video tidak didukung. Pakai MP4 atau WebM.";
+  if(c==="quota_or_state")return "Penyimpanan halaman ini penuh atau halaman sedang tidak bisa menerima file.";
+  if(c==="rate_limited")return "Terlalu sering. Coba lagi sebentar lagi.";
+  if(c==="not_granted"||c==="not_writer"||c==="capability_disabled"||c==="not_declared")return "Kamu tidak punya izin mengubah halaman ini.";
+  if(c==="conflict")return "Halaman baru saja diperbarui orang lain. Muat ulang lalu ulangi.";
+  return "Gagal. Coba lagi.";
+}
+function videoHtml(v,can){
+  if(!/^[0-9a-f]{32}$/.test(String(v.id)))return "";
+  const ask=state.vid.confirm===v.id,t=+v.t||0;
+  const acts=can?(ask?`<span class="ask">Hapus untuk semua orang?</span><button class="btn danger sm" data-act="vidyes" data-id="${v.id}">Ya, hapus</button><button class="btn sm" data-act="vidno">Batal</button>`:`<button class="btn sm" data-act="vidask" data-id="${v.id}">${IC.trash}Hapus</button>`):"";
+  return `<article class="card post vcard">
+    <div class="head"><div class="av" style="background:var(--accent);color:var(--accent-ink)">${esc(initials(v.by||"?"))}</div><div><span class="name">${esc(v.by||"Pengguna")}</span><time data-t="${t}">${ago(t)}</time></div></div>
+    <div class="vt">${esc(v.title||"Video")}</div>${v.caption?`<div class="vc">${esc(v.caption)}</div>`:""}
+    <video controls preload="metadata" playsinline src="/_blob/${v.id}"></video>
+    <div class="vm"><span>${mb(+v.size||0)}</span><span class="acts">${acts}</span></div></article>`;
+}
+function videoView(){
+  const can=canUp(),vs=SHARED.videos.slice().sort((a,b)=>(+b.t||0)-(+a.t||0));
+  let h=`<div class="page-h"><h1>Video</h1>${can?`<button class="btn solid" data-act="vidform">${IC.video}Unggah video</button>`:""}</div>`;
+  if(!can)h+=`<div class="card pad vnote">Video yang diunggah pemilik halaman ini bisa ditonton semua orang yang membuka tautan. Hanya pemilik atau editor halaman yang bisa mengunggah video.</div>`;
+  if(can&&state.vid.open)h+=`<form class="card pad aform" data-form="video">
+    <label for="vf-file">File video (MP4 atau WebM, maksimal 32 MB)</label><input id="vf-file" type="file" accept="video/mp4,video/webm">
+    <label for="vf-title">Judul</label><input id="vf-title" maxlength="80" autocomplete="off">
+    <label for="vf-by">Nama pengunggah</label><input id="vf-by" maxlength="40" autocomplete="off" placeholder="Nama yang tampil ke penonton" value="${esc(state.me.name==="Kamu"?"":state.me.name)}">
+    <label for="vf-cap">Keterangan (opsional)</label><textarea id="vf-cap" rows="2" maxlength="300"></textarea>
+    <p class="hint" id="vf-status" role="status">Setelah diunggah, video tampil untuk semua orang yang membuka tautan halaman ini.</p>
+    <div class="row-end"><button type="button" class="btn" data-act="vidcancel">Batal</button><button class="btn solid" type="submit" id="vf-go">Unggah</button></div></form>`;
+  h+=vs.length?vs.map(v=>videoHtml(v,can)).join(""):`<div class="card empty"><b>Belum ada video</b>${can?"Tekan Unggah video untuk menambahkan yang pertama.":"Video yang diunggah akan muncul di sini."}</div>`;
+  return h;
+}
+async function submitVideo(){
+  if(state.vid.busy)return;
+  const f=$("vf-file").files[0],title=$("vf-title").value.trim(),by=$("vf-by").value.trim(),capt=$("vf-cap").value.trim(),st=$("vf-status"),go=$("vf-go");
+  if(!f){st.textContent="Pilih file video dulu.";return}
+  const type=f.type==="video/webm"?"video/webm":(f.type==="video/mp4"||(!f.type&&/\.mp4$/i.test(f.name)))?"video/mp4":"";
+  if(!type){st.textContent="Format belum didukung. Pakai MP4 atau WebM.";return}
+  if(f.size>32*1048576){st.textContent="Ukuran file "+mb(f.size)+" melebihi batas 32 MB.";return}
+  if(!title){st.textContent="Isi judul video.";$("vf-title").focus();return}
+  if(!by){st.textContent="Isi nama pengunggah.";$("vf-by").focus();return}
+  state.vid.busy=true;go.disabled=true;st.textContent="Mengunggah "+mb(f.size)+". Jangan tutup halaman ini.";
+  let up;
+  try{up=await cap.assets.upload(f,{type})}
+  catch(e){state.vid.busy=false;go.disabled=false;st.textContent=uploadErr(e);return}
+  st.textContent="Menyimpan ke halaman. Halaman akan dimuat ulang.";
+  const v={id:up.id,title:title.slice(0,80),caption:capt.slice(0,300),by:by.slice(0,40),t:Date.now(),size:up.sizeBytes,type:up.contentType};
+  try{await cap.artifact.publish(buildDoc({videos:[v].concat(SHARED.videos)}))}
+  catch(e){state.vid.busy=false;go.disabled=false;st.textContent=uploadErr(e)+" Video sudah terunggah tetapi belum tampil untuk orang lain."}
+}
+async function deleteVideo(id){
+  if(!canUp()||state.vid.busy)return;
+  state.vid.busy=true;
+  try{await cap.assets.delete(id)}catch(e){}
+  try{await cap.artifact.publish(buildDoc({videos:SHARED.videos.filter(v=>v.id!==id)}))}
+  catch(e){state.vid.busy=false;toast(uploadErr(e))}
+}
+function initCaps(){
+  if(!window.claude||typeof window.claude.use!=="function")return;
+  const done=()=>{if(state.route&&state.route.v==="video"&&!state.vid.busy)render(true)};
+  window.claude.use("artifact").then(a=>{cap.artifact=a;done()},()=>{});
+  window.claude.use("assets").then(a=>{cap.assets=a;done()},()=>{});
+}
+
+/* ---------- pengikut + centang biru ---------- */
+function ensureFollow(){
+  const m=state.me;
+  /* Pengikut dimulai dari nol. Angka contoh dan simulasi dari versi sebelumnya dibersihkan sekali. */
+  if(m.fv!==2){state.people.forEach(p=>{p.followers=0;p.grow=false;p.v=false});m.followers=0;m.fv=2;state.notifs=state.notifs.filter(n=>n.type!=="verify")}
+  state.people.forEach(p=>{if(p.followers==null)p.followers=0;p.grow=false});
+  if(m.followers==null)m.followers=0;if(m.nameChangedAt===undefined)m.nameChangedAt=null;
+  checkVerify(true);
+}
+/* Sistem deteksi: akun dengan pengikut mencapai batas otomatis mendapat centang biru. */
+function checkVerify(silent){
+  state.people.forEach(p=>{
+    const ok=p.followers>=VERIFY_MIN;
+    if(ok&&!p.v){p.v=true;if(!silent)notify("verify",p.id,"kini punya centang biru karena pengikutnya mencapai 2 jt","u-"+p.id)}
+    else if(!ok&&p.v)p.v=false;
+  });
+}
+const isV=id=>id==="me"?(state.isOwner||(state.me.followers||0)>=VERIFY_MIN):!!P(id).v;
+const vb=id=>isV(id)?`<svg class="vb" viewBox="0 0 24 24" role="img" aria-label="Akun terverifikasi"><title>Akun terverifikasi</title><path fill="#1d9bf0" d="M12 1.8l2.4 1.7 2.9-.2 1.2 2.7 2.6 1.4-.4 2.9L22 12l-1.3 2.1.4 2.9-2.6 1.4-1.2 2.7-2.9-.2L12 22.2l-2.4-1.7-2.9.2-1.2-2.7-2.6-1.4.4-2.9L2 12l1.3-2.1-.4-2.9 2.6-1.4 1.2-2.7 2.9.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 12.3 2.8 2.8 5.5-5.7"/></svg>`:"";
+function followBtn(id){const on=!!P(id).iFollow;return `<button class="btn ${on?"":"solid"}" data-act="follow" data-id="${id}" aria-pressed="${on}">${on?"Mengikuti":"Ikuti"}</button>`}
+function fmtN(n){
+  n=+n||0;
+  if(n>=1e6)return (Math.floor(n/1e4)/100).toFixed(2).replace(".",",")+" jt";
+  if(n>=1e3)return (Math.floor(n/100)/10).toFixed(1).replace(".",",")+" rb";
+  return String(n);
+}
+function vText(id){
+  if(isV(id))return vb(id)+" Terverifikasi"+(id==="me"&&state.isOwner?" (akun pendiri)":"");
+  return "Belum. Centang biru otomatis untuk akun dengan minimal 2 jt pengikut.";
+}
+/* ---------- ganti nama (maksimal sekali per 30 hari) ---------- */
+function nameLeft(){const t=state.me.nameChangedAt;return t?t+NAME_LOCK-Date.now():0}
+function renamePanel(){
+  const r=state.rename;if(!r.open)return "";
+  const m=state.me,left=nameLeft();
+  if(left>0){
+    const d=Math.ceil(left/864e5),when=new Date(m.nameChangedAt+NAME_LOCK).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+    return `<div class="card pad rn"><b>Nama belum bisa diganti</b><p>Nama hanya bisa diganti sekali setiap 30 hari. Kamu bisa mengganti lagi pada ${when} (${d} hari lagi).</p><div class="row-end"><button class="btn" data-act="rn-close">Tutup</button></div></div>`;
+  }
+  if(r.confirm)return `<div class="card pad rn"><b>Ganti nama menjadi ${esc(r.val)}?</b><p>Setelah diganti, nama dikunci selama 30 hari dan tidak bisa diganti lagi sebelum itu.</p><div class="row-end"><button class="btn" data-act="rn-back">Kembali</button><button class="btn solid" data-act="rn-yes">Ya, ganti nama</button></div></div>`;
+  return `<form class="card pad aform rn" data-form="rename"><label for="rn-val">Nama baru</label><input id="rn-val" maxlength="40" autocomplete="off" value="${esc(r.val||m.name)}"><p class="hint" id="rn-err" role="status">${esc(r.err||"Nama hanya bisa diganti sekali setiap 30 hari.")}</p><div class="row-end"><button type="button" class="btn" data-act="rn-close">Batal</button><button class="btn solid" type="submit">Lanjut</button></div></form>`;
+}
+function submitRename(){
+  const v=($("rn-val").value||"").replace(/\s+/g," ").trim(),r=state.rename,say=m=>{r.val=v;r.err=m;const e=$("rn-err");e&&(e.textContent=m)};
+  if(v.length<2)return say("Nama minimal 2 huruf.");
+  if(!/^[\p{L}\p{N} .'\-]{2,40}$/u.test(v))return say("Nama hanya boleh berisi huruf, angka, spasi, titik, apostrof, dan tanda hubung.");
+  if(v===state.me.name)return say("Itu sama dengan namamu sekarang.");
+  if(state.people.some(p=>p.name.toLowerCase()===v.toLowerCase()))return say("Nama itu sudah dipakai oleh orang lain.");
+  r.val=v;r.err="";r.confirm=true;render(true);
+}
+function applyRename(){
+  if(nameLeft()>0){state.rename.confirm=false;render(true);return}
+  state.me.name=state.rename.val;state.me.nameChangedAt=Date.now();
+  state.rename={open:false,confirm:false,val:"",err:""};
+  save();render(true);toast("Nama diganti. Nama dikunci selama 30 hari.");
+}
+function initUser(){
+  if(!window.claude||typeof window.claude.use!=="function")return;
+  window.claude.use("user").then(u=>u?u.isOwner():false).then(v=>{if(v&&!state.isOwner){state.isOwner=true;if(!state.vid.busy)render(true)}}).catch(()=>{});
+}
+function friendsView(){
+  const rq=state.people.filter(p=>p.st==="request"),fr=friends(),sg=state.people.filter(p=>p.st==="suggest"||p.st==="sent");
+  const l=state.ftab==="req"?rq:state.ftab==="sug"?sg:fr;
+  const tb=(k,t,n)=>`<button data-act="ftab" data-v="${k}" aria-pressed="${state.ftab===k}">${t} (${n})</button>`;
+  const empty={all:"Belum ada teman. Lihat saran pertemanan.",req:"Tidak ada permintaan pertemanan.",sug:"Tidak ada saran saat ini."}[state.ftab];
+  return `<div class="page-h"><h1>Teman</h1></div>
+  <div class="ftabs">${tb("all","Semua teman",fr.length)}${tb("req","Permintaan",rq.length)}${tb("sug","Saran",sg.length)}</div>
+  <div class="card">${l.length?l.map(p=>`<div class="prow">${avatar(p.id,"lg")}<div class="info"><a class="name" href="${link(p.id)}">${esc(p.name)}${vb(p.id)}</a><small>${esc(p.work)}, ${esc(p.city)}</small></div><div class="acts">${fActions(p)}</div></div>`).join(""):`<div class="empty">${empty}</div>`}</div>`;
+}
+function notifsView(){
+  const un=state.notifs.some(n=>!n.read);
+  return `<div class="page-h"><h1>Notifikasi</h1>${un?`<button class="btn" data-act="readall">Tandai semua dibaca</button>`:""}</div>
+  <div class="card">${state.notifs.length?state.notifs.map(n=>`<button class="nt${n.read?"":" unread"}" data-act="notif" data-id="${n.id}">${avatar(n.who)}<span class="ntx"><b>${esc(P(n.who).name)}</b>${vb(n.who)} ${esc(n.text)}<small><time data-t="${n.t}">${ago(n.t)}</time></small></span>${n.read?"":`<i class="udot"></i>`}</button>`).join(""):`<div class="empty"><b>Belum ada notifikasi</b>Kabar dari teman akan muncul di sini.</div>`}</div>`;
+}
+const lastMsg=id=>(state.chats[id]||[]).slice(-1)[0];
+function chatView(id){
+  const fr=friends().sort((a,b)=>((lastMsg(b.id)||{}).t||0)-((lastMsg(a.id)||{}).t||0));
+  const list=fr.map(p=>{const m=lastMsg(p.id);
+    return `<a class="ci${p.id===id?" on":""}" href="#pesan-${p.id}"><span class="avw">${avatar(p.id)}<i class="dot${p.on?"":" off"}"></i></span><span class="ct"><b>${esc(p.name)}</b><small data-prev="${p.id}">${m?(m.f==="me"?"Kamu: ":"")+esc(m.x):"Belum ada pesan"}</small></span>${p.unread?`<span class="ub">${p.unread}</span>`:""}</a>`}).join("")||`<div class="empty">Belum ada teman untuk diajak mengobrol.</div>`;
+  const ok=id&&P(id).st==="friend",p=ok?P(id):null;
+  const pane=ok?`<div class="pane"><div class="ph"><a class="icon-btn back" href="#pesan" aria-label="Kembali ke daftar pesan">${IC.back}</a><span class="avw">${avatar(id,"sm")}<i class="dot${p.on?"":" off"}"></i></span><div><a class="name" href="${link(id)}">${esc(p.name)}${vb(id)}</a><small>${p.on?"Online":"Offline, pesan dibaca nanti"}</small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="mform" data-form="msg"><label class="sr" for="mtext">Tulis pesan</label><input id="mtext" maxlength="500" placeholder="Tulis pesan..." autocomplete="off"><button class="icon-btn" type="submit" aria-label="Kirim pesan">${IC.send}</button></form></div>`
+    :`<div class="pane"><div class="empty"><b>Pesan</b>Pilih teman di daftar untuk mulai mengobrol.</div></div>`;
+  return `<div class="page-h"><h1>Pesan</h1></div><div class="card chat" data-open="${ok?id:"none"}"><div class="list">${list}</div>${pane}</div><p class="note">Balasan dari teman bersifat otomatis sebagai contoh.</p>`;
+}
+function renderMsgs(){
+  const el=$("msgs");if(!el)return;const id=state.route.id,l=state.chats[id]||[];
+  el.innerHTML=l.length?l.map(m=>`<div class="m${m.f==="me"?" me":""}" title="${esc(ago(m.t))}">${esc(m.x)}</div>`).join(""):`<div class="empty"><b>Mulai obrolan</b>Kirim pesan pertama ke ${esc(P(id).name.split(" ")[0])}.</div>`;
+  el.scrollTop=el.scrollHeight;
+  const pv=document.querySelector(`[data-prev="${id}"]`),m=lastMsg(id);
+  if(pv&&m)pv.textContent=(m.f==="me"?"Kamu: ":"")+m.x;
+}
+
+/* ---------- render + routing ---------- */
+function badges(){
+  const set=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n>99?"99+":n};
+  set("b-fr",state.people.filter(p=>p.st==="request").length);
+  set("b-chat",state.people.reduce((s,p)=>s+(p.unread||0),0));
+  set("b-nt",state.notifs.filter(n=>!n.read).length);
+}
+function navState(){
+  const r=state.route;
+  const key=r.v==="profile"?(r.id==="me"?"me":""):r.v;
+  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("navAv").innerHTML=avatar("me","sm");
+}
+function syncComposer(){
+  const t=$("text");if(!t)return;
+  t.style.height="auto";t.style.height=Math.min(t.scrollHeight,200)+"px";
+  $("count").textContent=t.value.length+"/1000";
+  $("post").disabled=!(t.value.trim()||state.att.length);
+}
+function renderAtts(){
+  const el=$("atts");if(!el)return;
+  el.innerHTML=state.att.map((s,i)=>`<div class="att"><img src="${s}" alt="Foto terlampir ${i+1}"><button type="button" data-act="rm-att" data-i="${i}" aria-label="Hapus foto ${i+1}">&times;</button></div>`).join("");
+  el.hidden=!state.att.length;
+}
+function render(keep){
+  const r=state.route;
+  $("page").dataset.view=r.v;
+  let h="";
+  if(r.v==="home")h=homeView();else if(r.v==="profile")h=profileView(r.id);
+  else if(r.v==="friends")h=friendsView();else if(r.v==="video")h=videoView();else if(r.v==="chat")h=chatView(r.id);else h=notifsView();
+  $("view").innerHTML=h;
+  $("left").innerHTML=r.v==="home"?leftHtml():"";
+  $("right").innerHTML=r.v==="home"?rightHtml():"";
+  navState();badges();
+  if(r.v==="home"){renderHits();renderAtts();syncComposer()}
+  renderPosts();
+  if(r.v==="chat")renderMsgs();
+  if(!keep)window.scrollTo(0,0);
+}
+function parse(){
+  const h=location.hash.replace(/^#/,"")||"beranda";
+  if(h==="profil")return {v:"profile",id:"me"};
+  if(h.indexOf("u-")===0&&state.people.some(p=>p.id===h.slice(2)))return {v:"profile",id:h.slice(2)};
+  if(h==="video")return {v:"video"};
+  if(h==="teman")return {v:"friends"};
+  if(h==="pesan")return {v:"chat",id:null};
+  if(h.indexOf("pesan-")===0&&state.people.some(p=>p.id===h.slice(6)))return {v:"chat",id:h.slice(6)};
+  if(h==="notifikasi")return {v:"notifs"};
+  return {v:"home"};
+}
+function route(){
+  const prev=state.route,r=parse();state.route=r;
+  if(!prev||prev.v!==r.v||prev.id!==r.id){state.ptab=state.nextTab||"posts";state.nextTab=null;state.edit=false;state.confirm=null;state.vid.confirm=null;state.rename.open=false}
+  if(r.v==="chat"&&r.id){const p=P(r.id);if(p.unread){p.unread=0;save()}}
+  render(false);
+}
+
+/* ---------- overlay ---------- */
+function showOv(h){const o=$("ov");o.innerHTML=h;o.hidden=false;const x=o.querySelector(".ov-x");x&&x.focus()}
+function closeOv(){const o=$("ov");o.hidden=true;o.innerHTML="";state.lb=null}
+function showImg(){
+  const {list,i}=state.lb,many=list.length>1;
+  showOv(`<button class="ov-x" data-act="ov-close" aria-label="Tutup">&times;</button>${many?`<button class="ov-n p" data-act="ov-prev" aria-label="Foto sebelumnya">${IC.back}</button><button class="ov-n n" data-act="ov-next" aria-label="Foto berikutnya">${IC.next}</button>`:""}<img src="${list[i]}" alt="Foto ${i+1} dari ${list.length}">${many?`<div class="ov-c">${i+1} / ${list.length}</div>`:""}`);
+}
+function openImgs(list,i){state.lb={list,i};showImg()}
+function openStory(id){
+  const mine=id==="me",s=mine?null:STORY[id];
+  showOv(`<button class="ov-x" data-act="ov-close" aria-label="Tutup">&times;</button><div class="sv" style="${mine?`background-image:url('${state.me.story}')`:`background:${s.bg}`}"><div class="svh">${avatar(id,"sm")}<b>${esc(P(id).name)}</b></div>${s?`<p>${esc(s.t)}</p>`:`<span></span>`}</div>`);
+}
+
+/* ---------- simulation (contoh) ---------- */
+function notify(type,who,text,lnk){
+  state.notifs.unshift({id:uid(),type,who,text,t:Date.now(),read:false,link:lnk});
+  save();badges();toast(P(who).name.split(" ")[0]+" "+text);
+  if(state.route.v==="notifs")render(true);
+}
+function simulate(post){
+  const fr=friends();if(!fr.length)return;
+  const a=pick(fr);
+  setTimeout(()=>{
+    if(state.posts.indexOf(post)<0)return;
+    post.likes++;save();notify("like",a.id,"menyukai kiriman kamu","beranda");renderPosts();
+  },5000+Math.random()*4000);
+  if(Math.random()<.7){
+    const b=pick(fr);
+    setTimeout(()=>{
+      if(state.posts.indexOf(post)<0)return;
+      post.comments.push({a:b.id,x:pick(REMARKS),t:Date.now()});save();
+      notify("comment",b.id,"mengomentari kiriman kamu","beranda");renderPosts();
+    },12000+Math.random()*5000);
+  }
+}
+function scheduleReply(id){
+  const p=P(id);if(!p.on)return;
+  setTimeout(()=>{
+    (state.chats[id]=state.chats[id]||[]).push({f:"them",x:pick(REPLIES),t:Date.now()});
+    const viewing=state.route.v==="chat"&&state.route.id===id;
+    if(!viewing){p.unread=(p.unread||0)+1;toast(p.name.split(" ")[0]+" mengirim pesan")}
+    save();badges();
+    if(viewing)renderMsgs();
+  },1300+Math.random()*1800);
+}
+function afterFriendChange(){save();render(true)}
+
+/* ---------- actions ---------- */
+function createPost(text,imgs){
+  const p={id:uid(),author:"me",text,imgs,t:Date.now(),likes:0,liked:false,comments:[]};
+  state.posts.unshift(p);save();simulate(p);return p;
+}
+function sendPost(){
+  const t=$("text"),v=t.value.trim();if(!v&&!state.att.length)return;
+  createPost(v,state.att);state.att=[];state.draft="";t.value="";
+  if(state.filter==="liked"){state.filter="all";$("left").innerHTML=leftHtml()}
+  renderAtts();syncComposer();renderPosts();toast("Kiriman terkirim");
+}
+async function attach(files){
+  const ok=files.filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type));
+  if(!ok.length){toast("Pilih file foto JPG, PNG, atau WebP.");return}
+  const room=6-state.att.length;if(room<=0){toast("Maksimal 6 foto per kiriman");return}
+  try{
+    for(const f of ok.slice(0,room))state.att.push(await readImg(f,{max:1000}));
+    if(ok.length>room)toast("Maksimal 6 foto per kiriman");
+  }catch(e){toast("Foto tidak bisa dibuka. Coba file lain.")}
+  renderAtts();syncComposer();
+}
+
+document.addEventListener("click",e=>{
+  const ov=$("ov");
+  if(e.target===ov){closeOv();return}
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,art=b.closest(".post"),p=art?state.posts.find(x=>x.id===art.dataset.id):null,id=b.dataset.id;
+  switch(a){
+    case "theme":{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";break}
+    case "pick":$(b.dataset.t).click();break;
+    case "like":if(p){p.liked=!p.liked;save();renderPosts()}break;
+    case "focus":if(p){const i=$("c-"+p.id);i&&i.focus()}break;
+    case "del":if(p){state.posts=state.posts.filter(x=>x!==p);save();renderPosts();if(state.route.v==="profile")render(true);toast("Kiriman dihapus")}break;
+    case "share":if(p){const s=(P(p.author).name+": "+p.text).slice(0,200);
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(()=>toast("Teks kiriman disalin"),()=>toast("Tidak bisa menyalin di sini"));else toast("Tidak bisa menyalin di sini")}break;
+    case "img":{const q=state.posts.find(x=>x.id===b.dataset.pid);if(q)openImgs(q.imgs,+b.dataset.i);break}
+    case "album":openImgs(albumImgs(state.route.id),+b.dataset.i);break;
+    case "ov-close":closeOv();break;
+    case "ov-prev":if(state.lb){state.lb.i=(state.lb.i-1+state.lb.list.length)%state.lb.list.length;showImg()}break;
+    case "ov-next":if(state.lb){state.lb.i=(state.lb.i+1)%state.lb.list.length;showImg()}break;
+    case "rm-att":state.att.splice(+b.dataset.i,1);renderAtts();syncComposer();break;
+    case "send":sendPost();break;
+    case "story":state.seen[id]=1;save();$("stories").innerHTML=storiesHtml();openStory(id);break;
+    case "mystory":openStory("me");break;
+    case "filter":state.filter=b.dataset.v;$("left").innerHTML=leftHtml();renderPosts();break;
+    case "myphotos":state.nextTab="photos";location.hash="#profil";break;
+    case "ptab":state.ptab=b.dataset.v;state.edit=false;render(true);break;
+    case "edit":state.ptab="about";state.edit=true;render(true);break;
+    case "cancel-edit":state.edit=false;render(true);break;
+    case "ftab":state.ftab=b.dataset.v;render(true);break;
+    case "fadd":{const q=P(id);q.st="sent";afterFriendChange();toast("Permintaan terkirim ke "+q.name.split(" ")[0]);
+      setTimeout(()=>{if(q.st!=="sent")return;q.st="friend";notify("accept",q.id,"menerima permintaan pertemananmu","u-"+q.id);
+        const r=state.route;if(r.v==="friends"||(r.v==="profile"&&r.id===q.id)||r.v==="home")render(true)},5000+Math.random()*3000);break}
+    case "fcancel":P(id).st="suggest";afterFriendChange();break;
+    case "faccept":{const q=P(id);q.st="friend";afterFriendChange();toast("Sekarang berteman dengan "+q.name.split(" ")[0]);break}
+    case "fdecline":P(id).st="suggest";afterFriendChange();break;
+    case "fask":state.confirm=id;render(true);break;
+    case "fno":state.confirm=null;render(true);break;
+    case "fyes":P(id).st="suggest";state.confirm=null;afterFriendChange();toast("Pertemanan dihapus");break;
+    case "follow":{const q=P(id);q.iFollow=!q.iFollow;q.followers=Math.max(0,(q.followers||0)+(q.iFollow?1:-1));checkVerify(false);save();render(true);toast(q.iFollow?"Kamu mengikuti "+q.name.split(" ")[0]:"Berhenti mengikuti "+q.name.split(" ")[0]);break}
+    case "vidgo":state.vid.open=true;if(!canUp())toast("Hanya pemilik halaman yang bisa mengunggah video.");if(location.hash==="#video")render(true);else location.hash="#video";break;
+    case "vidform":state.vid.open=true;render(true);break;
+    case "vidcancel":if(!state.vid.busy){state.vid.open=false;render(true)}break;
+    case "vidask":state.vid.confirm=id;render(true);break;
+    case "vidno":state.vid.confirm=null;render(true);break;
+    case "vidyes":deleteVideo(id);break;
+    case "rename":state.rename={open:true,confirm:false,val:state.me.name,err:""};render(true);{const i=$("rn-val");if(i){i.focus();i.select()}}break;
+    case "rn-close":state.rename.open=false;render(true);break;
+    case "rn-back":state.rename.confirm=false;render(true);break;
+    case "rn-yes":applyRename();break;
+    case "readall":state.notifs.forEach(n=>n.read=true);save();render(true);break;
+    case "notif":{const n=state.notifs.find(x=>x.id===id);if(!n)break;n.read=true;save();badges();
+      const t="#"+n.link;if(location.hash===t)route();else location.hash=t;break}
+  }
+});
+
+document.addEventListener("submit",e=>{
+  const f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();
+  const k=f.dataset.form;
+  if(k==="comment"){
+    const art=f.closest(".post"),p=state.posts.find(x=>x.id===art.dataset.id),inp=f.querySelector("input"),v=inp.value.trim();
+    if(!p||!v)return;
+    p.comments.push({a:"me",x:v,t:Date.now()});inp.value="";save();renderPosts();
+    const again=$("c-"+p.id);again&&again.focus();
+  }else if(k==="profile"){
+    const m=state.me;
+    m.bio=$("ef-bio").value.trim();m.city=$("ef-city").value.trim();m.work=$("ef-work").value.trim();m.school=$("ef-school").value.trim();
+    state.edit=false;save();render(true);toast("Profil disimpan");
+  }else if(k==="rename"){submitRename()}else if(k==="video"){submitVideo()}else if(k==="msg"){
+    const inp=$("mtext"),v=inp.value.trim(),id=state.route.id;if(!v||!id)return;
+    (state.chats[id]=state.chats[id]||[]).push({f:"me",x:v,t:Date.now()});inp.value="";save();renderMsgs();scheduleReply(id);inp.focus();
+  }
+});
+
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="text"){state.draft=t.value;syncComposer()}
+  else if(t.id==="q"){
+    state.query=t.value;
+    if(state.route.v!=="home")location.hash="#beranda";else{renderHits();renderPosts()}
+  }
+});
+
+document.addEventListener("change",async e=>{
+  const t=e.target;if(!t||t.type!=="file")return;
+  const files=[...t.files];t.value="";if(!files.length)return;
+  if(t.id==="fAttach"){await attach(files);return}
+  try{
+    if(t.id==="fAvatar"){state.me.avatar=await readImg(files[0],{w:320,h:320,q:.85});save();render(true);toast("Foto profil diganti")}
+    else if(t.id==="fCover"){state.me.cover=await readImg(files[0],{w:1200,h:420,q:.8});save();render(true);toast("Sampul diganti")}
+    else if(t.id==="fStory"){state.me.story=await readImg(files[0],{max:900});save();const s=$("stories");if(s)s.innerHTML=storiesHtml();toast("Ceritamu dibagikan")}
+    else if(t.id==="fAlbum"){
+      const imgs=[];for(const f of files.slice(0,6))imgs.push(await readImg(f,{max:1000}));
+      createPost("",imgs);render(true);toast(imgs.length+" foto diunggah");
+    }
+  }catch(err){toast("Foto tidak bisa dibuka. Coba file lain.")}
+});
+
+document.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest("#composer");if(c){e.preventDefault();c.classList.add("drag")}});
+document.addEventListener("dragleave",e=>{const c=$("composer");c&&c.classList.remove("drag")});
+document.addEventListener("drop",e=>{
+  const c=e.target.closest&&e.target.closest("#composer");if(!c)return;
+  e.preventDefault();c.classList.remove("drag");attach([...e.dataTransfer.files]);
+});
+document.addEventListener("keydown",e=>{
+  if($("ov").hidden)return;
+  if(e.key==="Escape")closeOv();
+  else if(state.lb&&state.lb.list.length>1){
+    if(e.key==="ArrowLeft"){state.lb.i=(state.lb.i-1+state.lb.list.length)%state.lb.list.length;showImg()}
+    if(e.key==="ArrowRight"){state.lb.i=(state.lb.i+1)%state.lb.list.length;showImg()}
+  }
+});
+
+load();route();initCaps();initUser();
+window.addEventListener("hashchange",route);
+setInterval(()=>document.querySelectorAll("time[data-t]").forEach(t=>{t.textContent=ago(+t.dataset.t)}),60000);
+})();
+
+</script>
+</body>
+</html>
